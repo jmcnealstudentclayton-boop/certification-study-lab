@@ -1,6 +1,7 @@
 import BrandMark from "../../components/BrandMark.jsx";
 import Icon from "../../components/Icon.jsx";
 import ProgressBar from "../../components/ProgressBar.jsx";
+import { completionFor } from "../../features/progress/progressStore.js";
 
 function PageHeader({ onBack }) {
   return (
@@ -55,7 +56,30 @@ function DomainCard({ domain, index }) {
   );
 }
 
-export default function CertificationPage({ certification, onBack, onStartStudy }) {
+export default function CertificationPage({ certification, onBack, onStartStudy, onRestartStudy, progress }) {
+  const completion = completionFor(progress ?? {}, certification);
+  const isComplete = completion.count === certification.questions.length && certification.questions.length > 0;
+  const startLabel = isComplete ? "Practice again" : completion.count > 0 ? "Continue SQL practice" : "Start SQL practice";
+  const progressLabel = isComplete
+    ? "Track complete"
+    : completion.count > 0
+      ? `${completion.count} of ${certification.questions.length} completed`
+      : "Ready to begin";
+  const progressDetail = isComplete
+    ? "Reset your progress and work through the practice set from the first question."
+    : completion.count > 0
+      ? "Pick up at your first unfinished question, or keep building toward a complete pass."
+      : "Start with one focused query, then build toward a complete practice set.";
+
+  function handleStart() {
+    if (isComplete) {
+      onRestartStudy(certification.id);
+      return;
+    }
+
+    onStartStudy(certification.id);
+  }
+
   return (
     <div className="min-h-screen bg-white text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -71,16 +95,16 @@ export default function CertificationPage({ certification, onBack, onStartStudy 
                 </div>
                 <h1 className="mt-4 max-w-2xl text-4xl font-black leading-[0.98] tracking-[-0.05em] text-ink sm:text-5xl">{certification.name}</h1>
                 <p className="mt-5 max-w-2xl text-base leading-7 text-ink/70 sm:text-lg">{certification.description}</p>
-                <button className="mt-8 inline-flex items-center gap-2 rounded-full bg-study-teal px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_22px_rgba(46,196,182,0.24)] transition hover:-translate-y-0.5 hover:bg-ink" onClick={() => onStartStudy(certification.id)} type="button">
-                  Start SQL practice
+                <button className="mt-8 inline-flex items-center gap-2 rounded-full bg-study-teal px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_22px_rgba(46,196,182,0.24)] transition hover:-translate-y-0.5 hover:bg-ink" onClick={handleStart} type="button">
+                  {startLabel}
                   <Icon name="arrow" size={18} />
                 </button>
               </div>
               <div className="rounded-[1.5rem] bg-white/75 p-5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-ink/50">Your progress</p>
-                <p className="mt-2 text-3xl font-black tracking-tight text-ink">Ready to begin</p>
-                <div className="mt-6"><ProgressBar label="Readiness" value={0} /></div>
-                <p className="mt-4 text-sm font-semibold leading-6 text-ink/60">Start with one focused query, then build toward a complete practice set.</p>
+                <p className="mt-2 text-3xl font-black tracking-tight text-ink">{progressLabel}</p>
+                <div className="mt-6"><ProgressBar label={`${completion.count} of ${certification.questions.length} completed`} value={completion.percent} /></div>
+                <p className="mt-4 text-sm font-semibold leading-6 text-ink/60">{progressDetail}</p>
               </div>
             </div>
           </section>

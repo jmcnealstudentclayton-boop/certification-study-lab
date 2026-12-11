@@ -24,7 +24,9 @@ Certification content is stored as three human-reviewable files inside a
 
 - `certification.json` contains the certification manifest and `domainIds`.
 - `domains.json` contains the domain and objective records.
-- `questions.json` contains the question bank.
+- `questions.json` contains the core question bank. A certification may also
+  split additional original questions into more JSON files in the same folder,
+  such as `questions-filters.json`, when the bank grows.
 
 ## Domain
 

@@ -1,0 +1,141 @@
+[
+  {
+    "id": "hackerrank-sql-basic-sorting-asc-025",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-sorting-limiting",
+    "objectiveIds": ["sql-basic-sorting-order-by", "sql-basic-sorting-direction"],
+    "type": "sql-query",
+    "prompt": "Return PRODUCT_NAME and UNIT_PRICE from CATALOG_ITEMS sorted by UNIT_PRICE from lowest to highest.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "CATALOG_ITEMS",
+        "columns": [
+          { "name": "PRODUCT_ID", "type": "INTEGER" },
+          { "name": "PRODUCT_NAME", "type": "VARCHAR(80)" },
+          { "name": "UNIT_PRICE", "type": "DECIMAL(8,2)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT PRODUCT_NAME, UNIT_PRICE\nFROM CATALOG_ITEMS\nORDER BY UNIT_PRICE ASC;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["PRODUCT_NAME", "UNIT_PRICE"] },
+        { "type": "table", "value": "CATALOG_ITEMS" },
+        { "type": "order-by", "column": "UNIT_PRICE", "direction": "ASC" }
+      ]
+    },
+    "explanation": "ORDER BY UNIT_PRICE ASC places the lowest prices first. ASC is the ascending direction.",
+    "commonMistakes": ["Using DESC, which lists the most expensive items first.", "Sorting by PRODUCT_NAME when the prompt asks for price order."],
+    "difficulty": "introductory",
+    "tags": ["order-by", "asc", "select"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-sorting-filter-026",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-sorting-limiting",
+    "objectiveIds": ["sql-basic-sorting-order-by", "sql-basic-sorting-direction", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return every column from EVENTS for rows whose CITY is 'Austin', sorted by EVENT_DATE from earliest to latest.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "EVENTS",
+        "columns": [
+          { "name": "EVENT_ID", "type": "INTEGER" },
+          { "name": "EVENT_NAME", "type": "VARCHAR(80)" },
+          { "name": "CITY", "type": "VARCHAR(40)" },
+          { "name": "EVENT_DATE", "type": "DATE" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT *\nFROM EVENTS\nWHERE CITY = 'Austin'\nORDER BY EVENT_DATE ASC;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-all-columns" },
+        { "type": "table", "value": "EVENTS" },
+        { "type": "equals", "column": "CITY", "value": "Austin" },
+        { "type": "order-by", "column": "EVENT_DATE", "direction": "ASC" }
+      ]
+    },
+    "explanation": "WHERE keeps Austin events. ORDER BY EVENT_DATE ASC then lists those events from earliest to latest.",
+    "commonMistakes": ["Sorting all cities because the CITY filter was omitted.", "Using DESC, which lists the latest events first."],
+    "difficulty": "introductory",
+    "tags": ["order-by", "where", "asc"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-sorting-limit-asc-027",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-sorting-limiting",
+    "objectiveIds": ["sql-basic-sorting-order-by", "sql-basic-sorting-direction", "sql-basic-sorting-row-limit"],
+    "type": "sql-query",
+    "prompt": "Return every column from HOTEL_RATES for the three lowest NIGHTLY_RATE values. Sort by NIGHTLY_RATE from lowest to highest.",
+    "dialect": "mysql",
+    "schema": [
+      {
+        "name": "HOTEL_RATES",
+        "columns": [
+          { "name": "HOTEL_ID", "type": "INTEGER" },
+          { "name": "HOTEL_NAME", "type": "VARCHAR(80)" },
+          { "name": "NIGHTLY_RATE", "type": "DECIMAL(8,2)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT *\nFROM HOTEL_RATES\nORDER BY NIGHTLY_RATE ASC\nLIMIT 3;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-all-columns" },
+        { "type": "table", "value": "HOTEL_RATES" },
+        { "type": "order-by", "column": "NIGHTLY_RATE", "direction": "ASC" },
+        { "type": "limit", "value": 3 }
+      ]
+    },
+    "explanation": "ASC places the lowest rates first. LIMIT 3 then keeps those first three rows.",
+    "commonMistakes": ["Using DESC, which returns the most expensive hotels.", "Applying LIMIT without ORDER BY, which does not guarantee the three lowest rates."],
+    "difficulty": "introductory",
+    "tags": ["order-by", "asc", "limit"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-sorting-desc-028",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-sorting-limiting",
+    "objectiveIds": ["sql-basic-sorting-order-by", "sql-basic-sorting-direction"],
+    "type": "sql-query",
+    "prompt": "Return PLAYER_NAME and POINTS from LEADERBOARD sorted by POINTS from highest to lowest.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "LEADERBOARD",
+        "columns": [
+          { "name": "PLAYER_ID", "type": "INTEGER" },
+          { "name": "PLAYER_NAME", "type": "VARCHAR(80)" },
+          { "name": "POINTS", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT PLAYER_NAME, POINTS\nFROM LEADERBOARD\nORDER BY POINTS DESC;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["PLAYER_NAME", "POINTS"] },
+        { "type": "table", "value": "LEADERBOARD" },
+        { "type": "order-by", "column": "POINTS", "direction": "DESC" }
+      ]
+    },
+    "explanation": "ORDER BY POINTS DESC lists the highest scores first, which matches a ranking from highest to lowest.",
+    "commonMistakes": ["Using ASC, which lists the lowest scores first.", "Selecting PLAYER_ID instead of PLAYER_NAME."],
+    "difficulty": "introductory",
+    "tags": ["order-by", "desc", "select"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  }
+]

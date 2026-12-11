@@ -1,4 +1,5 @@
 import sqlBasic from "./hackerrankSqlBasic.js";
+import sqlIntermediateTrack from "./hackerrankSqlIntermediate.js";
 
 const notice = "This project is an unofficial study aid. It is not affiliated with or endorsed by HackerRank, and it does not reproduce official assessment questions.";
 const schema = [{ name: "WORK_ITEMS", columns: [{ name: "ID", type: "INTEGER" }, { name: "NAME", type: "VARCHAR(120)" }, { name: "STATUS", type: "VARCHAR(20)" }, { name: "AMOUNT", type: "DECIMAL(10,2)" }, { name: "CREATED_AT", type: "TIMESTAMP" }, { name: "GROUP_ID", type: "INTEGER" }] }];
@@ -29,7 +30,7 @@ const basicExtra = [
   ["Delete the work item with ID 99.", "DELETE FROM WORK_ITEMS WHERE ID = 99;"],
 ];
 
-const intermediate = [
+const advancedSource = [
   ["Return each GROUP_ID with its average AMOUNT, excluding null groups.", "SELECT GROUP_ID, AVG(AMOUNT) AS AVERAGE_AMOUNT FROM WORK_ITEMS WHERE GROUP_ID IS NOT NULL GROUP BY GROUP_ID;"],
   ["Return groups with more than five work items.", "SELECT GROUP_ID, COUNT(*) AS ITEM_COUNT FROM WORK_ITEMS GROUP BY GROUP_ID HAVING COUNT(*) > 5;"],
   ["Return each item's NAME and its rank by AMOUNT from highest to lowest.", "SELECT NAME, RANK() OVER (ORDER BY AMOUNT DESC) AS AMOUNT_RANK FROM WORK_ITEMS;"],
@@ -52,12 +53,12 @@ const intermediate = [
   ["Return each group with the count of distinct statuses.", "SELECT GROUP_ID, COUNT(DISTINCT STATUS) AS STATUS_COUNT FROM WORK_ITEMS GROUP BY GROUP_ID;"],
 ];
 
-const advanced = intermediate.map(([prompt, solution], index) => [
+const advanced = advancedSource.map(([prompt, solution], index) => [
   `Advanced ${index + 1}: Use a CTE named source_rows, then ${prompt.replace(/^Return /, "return ").replace(/^Write /, "write ")}`,
   `WITH source_rows AS (SELECT * FROM WORK_ITEMS) ${solution.replaceAll("WORK_ITEMS", "source_rows")}`,
 ]);
 
 const basic = { ...sqlBasic, questions: [...sqlBasic.questions, ...basicExtra.map(([prompt, solution], index) => question("hackerrank-sql-basic", index + 10, prompt, solution))] };
-export const sqlIntermediate = track("hackerrank-sql-intermediate", "SQL (Intermediate)", "Practice grouped results, subqueries, conditional logic, and window functions.", intermediate);
+export const sqlIntermediate = sqlIntermediateTrack;
 export const sqlAdvanced = track("hackerrank-sql-advanced", "SQL (Advanced)", "Practice advanced analytical SQL patterns and precise query construction.", advanced);
 export default basic;

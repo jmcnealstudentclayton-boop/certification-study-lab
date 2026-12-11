@@ -3,6 +3,14 @@ import { resolve } from "node:path";
 import { evaluateSqlQuery } from "../src/features/study-session/evaluateSqlQuery.js";
 
 const certificationDirectory = resolve("content/certifications/hackerrank-sql-basic");
+const questionFiles = [
+  "questions.json",
+  "questions-filters.json",
+  "questions-aggregates.json",
+  "questions-sorting.json",
+  "questions-joins.json",
+  "questions-changes.json",
+];
 
 async function readJson(fileName) {
   const filePath = resolve(certificationDirectory, fileName);
@@ -21,7 +29,7 @@ function assertUniqueIds(records, label) {
 
 const certification = await readJson("certification.json");
 const domains = await readJson("domains.json");
-const questions = await readJson("questions.json");
+const questions = (await Promise.all(questionFiles.map((fileName) => readJson(fileName)))).flat();
 
 assert(certification.id, "Certification is missing an id.");
 assert(certification.unofficialNotice, "Certification is missing its unofficial notice.");
@@ -55,4 +63,42 @@ for (const question of questions) {
   }
 }
 
-console.log(`Validated ${domains.length} domains, ${objectiveIds.size} objectives, and ${questions.length} questions.`);
+assert(questions.length === 39, `Expected 39 authored SQL Basic questions, found ${questions.length}.`);
+
+const intermediateDirectory = resolve("content/certifications/hackerrank-sql-intermediate");
+const intermediateFiles = [
+  "questions-practice.json",
+  "questions-subqueries.json",
+  "questions-grouping-unions.json",
+  "questions-joins-objects.json",
+];
+const intermediateCertification = JSON.parse(await readFile(resolve(intermediateDirectory, "certification.json"), "utf8"));
+const intermediateDomains = JSON.parse(await readFile(resolve(intermediateDirectory, "domains.json"), "utf8"));
+const intermediateQuestions = (
+  await Promise.all(intermediateFiles.map(async (fileName) => JSON.parse(await readFile(resolve(intermediateDirectory, fileName), "utf8"))))
+).flat();
+
+assert(intermediateCertification.id === "hackerrank-sql-intermediate", "Intermediate certification is missing its id.");
+assertUniqueIds(intermediateDomains, "Intermediate domains");
+assertUniqueIds(intermediateQuestions, "Intermediate questions");
+
+const intermediateDomainIds = new Set(intermediateDomains.map((domain) => domain.id));
+const intermediateObjectiveIds = new Set(intermediateDomains.flatMap((domain) => domain.objectives.map((objective) => objective.id)));
+
+for (const question of intermediateQuestions) {
+  assert(question.certificationId === intermediateCertification.id, `Question ${question.id} has the wrong certification id.`);
+  assert(intermediateDomainIds.has(question.domainId), `Question ${question.id} references an unknown domain.`);
+
+  for (const objectiveId of question.objectiveIds ?? []) {
+    assert(intermediateObjectiveIds.has(objectiveId), `Question ${question.id} references an unknown objective.`);
+  }
+
+  if (question.type === "sql-query") {
+    assert(question.schema?.length, `SQL question ${question.id} is missing its schema.`);
+    assert(question.solutionQuery, `SQL question ${question.id} is missing its solution.`);
+    assert(evaluateSqlQuery(question.solutionQuery, question).isCorrect, `SQL question ${question.id} rejects its canonical solution.`);
+  }
+}
+
+assert(intermediateQuestions.length === 50, `Expected 50 SQL Intermediate questions, found ${intermediateQuestions.length}.`);
+console.log(`Validated ${domains.length} basic domains, ${questions.length} authored basic questions, and ${intermediateQuestions.length} intermediate questions.`);

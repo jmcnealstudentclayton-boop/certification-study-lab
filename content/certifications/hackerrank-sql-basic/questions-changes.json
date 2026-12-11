@@ -1,0 +1,135 @@
+[
+  {
+    "id": "hackerrank-sql-basic-dml-insert-036",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-dml",
+    "objectiveIds": ["sql-basic-dml-insert"],
+    "type": "sql-query",
+    "prompt": "Insert a MEMBERS row with MEMBER_ID 14, MEMBER_NAME 'Nora Blake', and STATUS 'ACTIVE'.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "MEMBERS",
+        "columns": [
+          { "name": "MEMBER_ID", "type": "INTEGER" },
+          { "name": "MEMBER_NAME", "type": "VARCHAR(100)" },
+          { "name": "STATUS", "type": "VARCHAR(20)" }
+        ]
+      }
+    ],
+    "solutionQuery": "INSERT INTO MEMBERS (MEMBER_ID, MEMBER_NAME, STATUS) VALUES (14, 'Nora Blake', 'ACTIVE');",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "statement", "value": "INSERT", "table": "MEMBERS" },
+        { "type": "includes-columns", "columns": ["MEMBER_ID", "MEMBER_NAME", "STATUS"] }
+      ]
+    },
+    "explanation": "INSERT INTO adds a new row. Listing the target columns makes the matching VALUES list clear: 14, Nora Blake, and ACTIVE.",
+    "commonMistakes": ["Using UPDATE, which changes an existing row instead of adding one.", "Omitting STATUS, which leaves a required value out of the new row."],
+    "difficulty": "introductory",
+    "tags": ["insert", "dml"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-dml-update-037",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-dml",
+    "objectiveIds": ["sql-basic-dml-update-delete"],
+    "type": "sql-query",
+    "prompt": "Update MEMBERS so the row with MEMBER_ID 14 has STATUS 'INACTIVE'.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "MEMBERS",
+        "columns": [
+          { "name": "MEMBER_ID", "type": "INTEGER" },
+          { "name": "MEMBER_NAME", "type": "VARCHAR(100)" },
+          { "name": "STATUS", "type": "VARCHAR(20)" }
+        ]
+      }
+    ],
+    "solutionQuery": "UPDATE MEMBERS SET STATUS = 'INACTIVE' WHERE MEMBER_ID = 14;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "statement", "value": "UPDATE", "table": "MEMBERS" },
+        { "type": "equals", "column": "STATUS", "value": "INACTIVE" },
+        { "type": "equals", "column": "MEMBER_ID", "value": 14 }
+      ]
+    },
+    "explanation": "UPDATE changes existing rows. SET STATUS = 'INACTIVE' writes the new value, and WHERE MEMBER_ID = 14 limits the change to one member.",
+    "commonMistakes": ["Omitting WHERE, which would update every member.", "Using INSERT instead of UPDATE."],
+    "difficulty": "introductory",
+    "tags": ["update", "dml", "where"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-dml-delete-038",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-dml",
+    "objectiveIds": ["sql-basic-dml-update-delete"],
+    "type": "sql-query",
+    "prompt": "Delete the MEMBERS row whose MEMBER_ID is 14.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "MEMBERS",
+        "columns": [
+          { "name": "MEMBER_ID", "type": "INTEGER" },
+          { "name": "MEMBER_NAME", "type": "VARCHAR(100)" },
+          { "name": "STATUS", "type": "VARCHAR(20)" }
+        ]
+      }
+    ],
+    "solutionQuery": "DELETE FROM MEMBERS WHERE MEMBER_ID = 14;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "statement", "value": "DELETE", "table": "MEMBERS" },
+        { "type": "equals", "column": "MEMBER_ID", "value": 14 }
+      ]
+    },
+    "explanation": "DELETE FROM removes rows. WHERE MEMBER_ID = 14 keeps the deletion limited to that one member.",
+    "commonMistakes": ["Omitting WHERE, which would delete every member.", "Using DROP TABLE, which removes the whole table rather than one row."],
+    "difficulty": "introductory",
+    "tags": ["delete", "dml", "where"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-ddl-create-039",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-ddl",
+    "objectiveIds": ["sql-basic-ddl-statements", "sql-basic-ddl-constraints"],
+    "type": "sql-query",
+    "prompt": "Create a table named STUDY_ROOMS with columns ROOM_ID as INTEGER, ROOM_NAME as VARCHAR(80), and SEAT_COUNT as INTEGER.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "STUDY_ROOMS",
+        "columns": [
+          { "name": "ROOM_ID", "type": "INTEGER" },
+          { "name": "ROOM_NAME", "type": "VARCHAR(80)" },
+          { "name": "SEAT_COUNT", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "CREATE TABLE STUDY_ROOMS (ROOM_ID INTEGER, ROOM_NAME VARCHAR(80), SEAT_COUNT INTEGER);",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "statement", "value": "CREATE", "table": "STUDY_ROOMS" },
+        { "type": "includes-columns", "columns": ["ROOM_ID", "ROOM_NAME", "SEAT_COUNT"] }
+      ]
+    },
+    "explanation": "CREATE TABLE defines a new table and its columns. Each column needs a name and a data type that matches the requested structure.",
+    "commonMistakes": ["Using INSERT, which adds rows to an existing table.", "Omitting a requested column such as SEAT_COUNT."],
+    "difficulty": "introductory",
+    "tags": ["create", "ddl"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  }
+]

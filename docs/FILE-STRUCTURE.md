@@ -17,7 +17,8 @@ certs/
 │       └── <certification-id>/
 │           ├── certification.json
 │           ├── domains.json
-│           └── questions.json
+│           ├── questions.json
+│           └── questions-*.json       # Optional extra question-bank files
 ├── design/                            # Tokens and screen/design specifications
 ├── docs/                              # Product and engineering documentation
 ├── src/

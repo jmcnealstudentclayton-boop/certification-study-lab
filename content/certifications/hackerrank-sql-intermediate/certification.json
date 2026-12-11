@@ -1,0 +1,17 @@
+{
+  "id": "hackerrank-sql-intermediate",
+  "name": "SQL (Intermediate)",
+  "provider": "HackerRank",
+  "description": "An unofficial study track for grouping, subqueries, unions, complex joins, views, indexes, and transactions associated with HackerRank's SQL (Intermediate) skills certification.",
+  "officialUrl": "https://www.hackerrank.com/skills-directory/sql_intermediate",
+  "domainIds": [
+    "sql-intermediate-practice",
+    "sql-intermediate-subqueries",
+    "sql-intermediate-grouping",
+    "sql-intermediate-unions",
+    "sql-intermediate-joins",
+    "sql-intermediate-objects"
+  ],
+  "unofficialNotice": "This project is an unofficial study aid. It is not affiliated with or endorsed by HackerRank, and it does not reproduce official assessment questions.",
+  "status": "draft"
+}

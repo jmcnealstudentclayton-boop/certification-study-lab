@@ -1,0 +1,276 @@
+[
+  {
+    "id": "hackerrank-sql-basic-queries-between-010",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return ITEM_NAME and PRICE from MENU_ITEMS for rows whose PRICE is between 8 and 15, including both endpoints.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "MENU_ITEMS",
+        "columns": [
+          { "name": "ITEM_ID", "type": "INTEGER" },
+          { "name": "ITEM_NAME", "type": "VARCHAR(80)" },
+          { "name": "PRICE", "type": "DECIMAL(8,2)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT ITEM_NAME, PRICE\nFROM MENU_ITEMS\nWHERE PRICE BETWEEN 8 AND 15;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["ITEM_NAME", "PRICE"] },
+        { "type": "table", "value": "MENU_ITEMS" },
+        { "type": "between", "column": "PRICE", "start": 8, "end": 15 }
+      ]
+    },
+    "explanation": "BETWEEN keeps values inside an inclusive range. PRICE BETWEEN 8 AND 15 returns items priced at 8, 15, and every value in between.",
+    "commonMistakes": ["Using PRICE > 8 AND PRICE < 15, which drops the endpoints.", "Selecting ITEM_ID when the prompt asks for ITEM_NAME and PRICE."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "between"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-in-011",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where", "sql-basic-queries-logical-operators"],
+    "type": "sql-query",
+    "prompt": "Return every column from SHIPMENTS whose STATUS is either PACKED or IN_TRANSIT.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "SHIPMENTS",
+        "columns": [
+          { "name": "SHIPMENT_ID", "type": "INTEGER" },
+          { "name": "DESTINATION", "type": "VARCHAR(80)" },
+          { "name": "STATUS", "type": "VARCHAR(20)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT *\nFROM SHIPMENTS\nWHERE STATUS IN ('PACKED', 'IN_TRANSIT');",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-all-columns" },
+        { "type": "table", "value": "SHIPMENTS" },
+        { "type": "in", "column": "STATUS", "values": ["PACKED", "IN_TRANSIT"] }
+      ]
+    },
+    "explanation": "IN matches a column against a list of allowed values. A row is kept when STATUS equals PACKED or IN_TRANSIT.",
+    "commonMistakes": ["Using AND between the two statuses, which cannot be true for one STATUS value.", "Listing only one of the requested statuses."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "in"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-is-null-012",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return EMPLOYEE_NAME and DEPARTMENT from STAFF for employees whose MANAGER_ID is missing.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "STAFF",
+        "columns": [
+          { "name": "EMPLOYEE_ID", "type": "INTEGER" },
+          { "name": "EMPLOYEE_NAME", "type": "VARCHAR(100)" },
+          { "name": "DEPARTMENT", "type": "VARCHAR(40)" },
+          { "name": "MANAGER_ID", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT EMPLOYEE_NAME, DEPARTMENT\nFROM STAFF\nWHERE MANAGER_ID IS NULL;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["EMPLOYEE_NAME", "DEPARTMENT"] },
+        { "type": "table", "value": "STAFF" },
+        { "type": "is-null", "column": "MANAGER_ID" }
+      ]
+    },
+    "explanation": "A missing manager is stored as NULL. IS NULL is required because comparing with = NULL does not match missing values.",
+    "commonMistakes": ["Writing MANAGER_ID = NULL.", "Filtering MANAGER_ID = 0, which looks for a stored identifier instead of a missing value."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "null"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-is-not-null-013",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return CONTACT_NAME and PHONE from CONTACTS for rows that have a stored PHONE value.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "CONTACTS",
+        "columns": [
+          { "name": "CONTACT_ID", "type": "INTEGER" },
+          { "name": "CONTACT_NAME", "type": "VARCHAR(100)" },
+          { "name": "PHONE", "type": "VARCHAR(20)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT CONTACT_NAME, PHONE\nFROM CONTACTS\nWHERE PHONE IS NOT NULL;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["CONTACT_NAME", "PHONE"] },
+        { "type": "table", "value": "CONTACTS" },
+        { "type": "is-not-null", "column": "PHONE" }
+      ]
+    },
+    "explanation": "IS NOT NULL keeps rows where PHONE contains a value. Rows with a missing phone number are excluded.",
+    "commonMistakes": ["Using PHONE <> NULL, which does not identify stored values.", "Using IS NULL, which returns the opposite set of rows."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "null"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-not-equals-014",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return every column from BOOKINGS whose STATUS is not CANCELLED.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "BOOKINGS",
+        "columns": [
+          { "name": "BOOKING_ID", "type": "INTEGER" },
+          { "name": "GUEST_NAME", "type": "VARCHAR(100)" },
+          { "name": "STATUS", "type": "VARCHAR(20)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT *\nFROM BOOKINGS\nWHERE STATUS <> 'CANCELLED';",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-all-columns" },
+        { "type": "table", "value": "BOOKINGS" },
+        { "type": "not-equals", "column": "STATUS", "value": "CANCELLED" }
+      ]
+    },
+    "explanation": "<> keeps rows whose STATUS is different from CANCELLED. Confirmed, pending, and other remaining statuses stay in the result.",
+    "commonMistakes": ["Using = 'CANCELLED', which returns the excluded rows.", "Using NOT STATUS = 'CANCELLED' without a valid comparison form."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "not-equals"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-greater-than-015",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return NAME and SALARY from PAYROLL for employees whose SALARY is more than 72000.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "PAYROLL",
+        "columns": [
+          { "name": "EMPLOYEE_ID", "type": "INTEGER" },
+          { "name": "NAME", "type": "VARCHAR(100)" },
+          { "name": "SALARY", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT NAME, SALARY\nFROM PAYROLL\nWHERE SALARY > 72000;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["NAME", "SALARY"] },
+        { "type": "table", "value": "PAYROLL" },
+        { "type": "comparison", "column": "SALARY", "operator": ">", "value": 72000 }
+      ]
+    },
+    "explanation": "More than 72000 means SALARY > 72000. An employee paid exactly 72000 is excluded.",
+    "commonMistakes": ["Using >=, which also keeps a salary of exactly 72000.", "Selecting * instead of the two requested columns."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "comparison-operators"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-at-most-016",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return every column from WAREHOUSE_STOCK for items whose QUANTITY is at most 12.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "WAREHOUSE_STOCK",
+        "columns": [
+          { "name": "SKU", "type": "VARCHAR(20)" },
+          { "name": "ITEM_NAME", "type": "VARCHAR(80)" },
+          { "name": "QUANTITY", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT *\nFROM WAREHOUSE_STOCK\nWHERE QUANTITY <= 12;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-all-columns" },
+        { "type": "table", "value": "WAREHOUSE_STOCK" },
+        { "type": "comparison", "column": "QUANTITY", "operator": "<=", "value": 12 }
+      ]
+    },
+    "explanation": "At most 12 means QUANTITY <= 12, so an item with exactly 12 units is included.",
+    "commonMistakes": ["Using < 12, which drops an item with exactly 12 units.", "Using >= 12, which returns the high-stock items instead."],
+    "difficulty": "introductory",
+    "tags": ["select", "where", "comparison-operators"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-queries-distinct-filter-017",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-queries",
+    "objectiveIds": ["sql-basic-queries-select", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return each unique CITY_NAME from BRANCHES for rows whose COUNTRY is 'Portugal'. The result must not contain duplicates.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "BRANCHES",
+        "columns": [
+          { "name": "BRANCH_ID", "type": "INTEGER" },
+          { "name": "CITY_NAME", "type": "VARCHAR(80)" },
+          { "name": "COUNTRY", "type": "VARCHAR(40)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT DISTINCT CITY_NAME\nFROM BRANCHES\nWHERE COUNTRY = 'Portugal';",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "distinct" },
+        { "type": "select-columns", "columns": ["CITY_NAME"] },
+        { "type": "table", "value": "BRANCHES" },
+        { "type": "equals", "column": "COUNTRY", "value": "Portugal" }
+      ]
+    },
+    "explanation": "WHERE keeps Portuguese branches first. DISTINCT then returns each matching city name once.",
+    "commonMistakes": ["Omitting DISTINCT, which can repeat a city that has several branches.", "Selecting BRANCH_ID as well, which makes each row unique for the wrong reason."],
+    "difficulty": "introductory",
+    "tags": ["select", "distinct", "where"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  }
+]

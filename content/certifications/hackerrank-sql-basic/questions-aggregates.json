@@ -1,0 +1,244 @@
+[
+  {
+    "id": "hackerrank-sql-basic-functions-sum-018",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return the total AMOUNT of donations whose FUND is 'Library'. Name the result column TOTAL_LIBRARY_AMOUNT.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "DONATIONS",
+        "columns": [
+          { "name": "DONATION_ID", "type": "INTEGER" },
+          { "name": "FUND", "type": "VARCHAR(40)" },
+          { "name": "AMOUNT", "type": "DECIMAL(10,2)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT SUM(AMOUNT) AS TOTAL_LIBRARY_AMOUNT\nFROM DONATIONS\nWHERE FUND = 'Library';",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "table", "value": "DONATIONS" },
+        { "type": "equals", "column": "FUND", "value": "Library" },
+        { "type": "aggregate", "function": "SUM", "column": "AMOUNT", "alias": "TOTAL_LIBRARY_AMOUNT" }
+      ]
+    },
+    "explanation": "SUM(AMOUNT) adds the donation values. The WHERE clause keeps only Library donations in that total.",
+    "commonMistakes": ["Summing every fund because the WHERE filter was omitted.", "Using COUNT(AMOUNT), which counts rows instead of adding amounts."],
+    "difficulty": "introductory",
+    "tags": ["sum", "aggregate", "where", "alias"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-functions-min-019",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates"],
+    "type": "sql-query",
+    "prompt": "Return the lowest UNIT_COST from SUPPLIES. Name the result column LOWEST_UNIT_COST.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "SUPPLIES",
+        "columns": [
+          { "name": "SUPPLY_ID", "type": "INTEGER" },
+          { "name": "SUPPLY_NAME", "type": "VARCHAR(80)" },
+          { "name": "UNIT_COST", "type": "DECIMAL(8,2)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT MIN(UNIT_COST) AS LOWEST_UNIT_COST\nFROM SUPPLIES;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "table", "value": "SUPPLIES" },
+        { "type": "aggregate", "function": "MIN", "column": "UNIT_COST", "alias": "LOWEST_UNIT_COST" }
+      ]
+    },
+    "explanation": "MIN(UNIT_COST) returns the smallest unit cost in the table as one summary value.",
+    "commonMistakes": ["Using MAX, which returns the highest cost.", "Ordering by UNIT_COST without an aggregate when the prompt asks for the lowest value itself."],
+    "difficulty": "introductory",
+    "tags": ["min", "aggregate", "alias"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-functions-max-020",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return the highest SCORE from EXAM_RESULTS for rows whose SUBJECT is 'Algebra'. Name the result column HIGHEST_ALGEBRA_SCORE.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "EXAM_RESULTS",
+        "columns": [
+          { "name": "RESULT_ID", "type": "INTEGER" },
+          { "name": "SUBJECT", "type": "VARCHAR(40)" },
+          { "name": "SCORE", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT MAX(SCORE) AS HIGHEST_ALGEBRA_SCORE\nFROM EXAM_RESULTS\nWHERE SUBJECT = 'Algebra';",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "table", "value": "EXAM_RESULTS" },
+        { "type": "equals", "column": "SUBJECT", "value": "Algebra" },
+        { "type": "aggregate", "function": "MAX", "column": "SCORE", "alias": "HIGHEST_ALGEBRA_SCORE" }
+      ]
+    },
+    "explanation": "MAX(SCORE) returns the largest score. Filtering SUBJECT first keeps results from other subjects out of that maximum.",
+    "commonMistakes": ["Using MIN, which returns the lowest score.", "Leaving out the Algebra filter and returning the highest score from any subject."],
+    "difficulty": "introductory",
+    "tags": ["max", "aggregate", "where", "alias"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-functions-average-021",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates", "sql-basic-functions-row-vs-aggregate"],
+    "type": "sql-query",
+    "prompt": "Return the average DURATION_MINUTES from LESSONS. Name the result column AVERAGE_DURATION.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "LESSONS",
+        "columns": [
+          { "name": "LESSON_ID", "type": "INTEGER" },
+          { "name": "TITLE", "type": "VARCHAR(80)" },
+          { "name": "DURATION_MINUTES", "type": "INTEGER" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT AVG(DURATION_MINUTES) AS AVERAGE_DURATION\nFROM LESSONS;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "table", "value": "LESSONS" },
+        { "type": "aggregate", "function": "AVG", "column": "DURATION_MINUTES", "alias": "AVERAGE_DURATION" }
+      ]
+    },
+    "explanation": "AVG(DURATION_MINUTES) calculates one average across all lesson rows.",
+    "commonMistakes": ["Selecting DURATION_MINUTES without AVG, which returns one value per lesson.", "Using SUM when the prompt asks for an average."],
+    "difficulty": "introductory",
+    "tags": ["avg", "aggregate", "alias"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-functions-sum-by-store-022",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates", "sql-basic-functions-row-vs-aggregate"],
+    "type": "sql-query",
+    "prompt": "Return STORE_CODE and the total SALES_AMOUNT for each store. Name the total column TOTAL_SALES.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "STORE_SALES",
+        "columns": [
+          { "name": "SALE_ID", "type": "INTEGER" },
+          { "name": "STORE_CODE", "type": "VARCHAR(12)" },
+          { "name": "SALES_AMOUNT", "type": "DECIMAL(10,2)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT STORE_CODE, SUM(SALES_AMOUNT) AS TOTAL_SALES\nFROM STORE_SALES\nGROUP BY STORE_CODE;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["STORE_CODE"] },
+        { "type": "table", "value": "STORE_SALES" },
+        { "type": "aggregate", "function": "SUM", "column": "SALES_AMOUNT", "alias": "TOTAL_SALES" },
+        { "type": "group-by", "columns": ["STORE_CODE"] }
+      ]
+    },
+    "explanation": "GROUP BY STORE_CODE creates one result row per store. SUM(SALES_AMOUNT) then totals the sales inside each group.",
+    "commonMistakes": ["Omitting GROUP BY STORE_CODE while selecting STORE_CODE beside SUM.", "Grouping by SALE_ID, which does not produce one total per store."],
+    "difficulty": "intermediate",
+    "tags": ["sum", "group-by", "aggregate"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-functions-having-023",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates", "sql-basic-functions-row-vs-aggregate"],
+    "type": "sql-query",
+    "prompt": "Return DEPARTMENT and the number of employees in each department, keeping only departments with more than 4 employees. Name the count column EMPLOYEE_COUNT.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "STAFF_ROSTER",
+        "columns": [
+          { "name": "EMPLOYEE_ID", "type": "INTEGER" },
+          { "name": "DEPARTMENT", "type": "VARCHAR(40)" },
+          { "name": "ROLE_NAME", "type": "VARCHAR(40)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT DEPARTMENT, COUNT(*) AS EMPLOYEE_COUNT\nFROM STAFF_ROSTER\nGROUP BY DEPARTMENT\nHAVING COUNT(*) > 4;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["DEPARTMENT"] },
+        { "type": "table", "value": "STAFF_ROSTER" },
+        { "type": "aggregate", "function": "COUNT", "column": "*", "alias": "EMPLOYEE_COUNT" },
+        { "type": "group-by", "columns": ["DEPARTMENT"] },
+        { "type": "having" },
+        { "type": "comparison", "column": "COUNT(*)", "operator": ">", "value": 4 }
+      ]
+    },
+    "explanation": "COUNT(*) measures the size of each DEPARTMENT group. HAVING COUNT(*) > 4 keeps only groups larger than 4 after aggregation.",
+    "commonMistakes": ["Using WHERE COUNT(*) > 4, which cannot filter grouped results.", "Using >= 4 when the prompt asks for more than 4 employees."],
+    "difficulty": "intermediate",
+    "tags": ["count", "group-by", "having"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-functions-count-by-priority-024",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-functions",
+    "objectiveIds": ["sql-basic-functions-aggregates", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "For tickets whose STATUS is 'OPEN', return PRIORITY and the number of matching tickets. Name the count column OPEN_COUNT.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "HELPDESK_TICKETS",
+        "columns": [
+          { "name": "TICKET_ID", "type": "INTEGER" },
+          { "name": "STATUS", "type": "VARCHAR(20)" },
+          { "name": "PRIORITY", "type": "VARCHAR(12)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT PRIORITY, COUNT(*) AS OPEN_COUNT\nFROM HELPDESK_TICKETS\nWHERE STATUS = 'OPEN'\nGROUP BY PRIORITY;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["PRIORITY"] },
+        { "type": "table", "value": "HELPDESK_TICKETS" },
+        { "type": "equals", "column": "STATUS", "value": "OPEN" },
+        { "type": "aggregate", "function": "COUNT", "column": "*", "alias": "OPEN_COUNT" },
+        { "type": "group-by", "columns": ["PRIORITY"] }
+      ]
+    },
+    "explanation": "WHERE keeps open tickets first. GROUP BY PRIORITY then counts those remaining rows for each priority value.",
+    "commonMistakes": ["Counting closed tickets because STATUS was not filtered.", "Grouping by STATUS instead of PRIORITY."],
+    "difficulty": "intermediate",
+    "tags": ["count", "group-by", "where"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  }
+]

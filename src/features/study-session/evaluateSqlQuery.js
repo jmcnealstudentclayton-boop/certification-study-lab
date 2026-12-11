@@ -13,7 +13,7 @@ function normalizeQuery(query) {
 }
 
 function quotedValuePattern(value) {
-  const safeValue = escapeRegExp(value.toUpperCase());
+  const safeValue = escapeRegExp(String(value).toUpperCase());
   return `(?:'${safeValue}'|"${safeValue}"|${safeValue})`;
 }
 
@@ -41,7 +41,7 @@ function hasTable(query, tableName) {
 function hasEquality(query, column, value) {
   const columnPattern = escapeRegExp(column.toUpperCase());
   const valuePattern = quotedValuePattern(value);
-  return new RegExp(`\\b${columnPattern}\\s*=\\s*${valuePattern}(?=\\s|$|AND|OR)`, "i").test(query);
+  return new RegExp(`\\b${columnPattern}\\s*=\\s*${valuePattern}(?=\\s|$|AND|OR|\\))`, "i").test(query);
 }
 
 function hasComparison(query, column, operator, value) {
@@ -77,7 +77,13 @@ function hasGroupBy(query, columns) {
 
 function hasJoin(query, requirement) {
   const tablePattern = escapeRegExp(requirement.table.toUpperCase());
-  const joinPattern = requirement.joinType === "LEFT" ? "LEFT(?:\\s+OUTER)?\\s+JOIN" : "(?:INNER\\s+)?JOIN";
+  const joinPatterns = {
+    LEFT: "LEFT(?:\\s+OUTER)?\\s+JOIN",
+    RIGHT: "RIGHT(?:\\s+OUTER)?\\s+JOIN",
+    FULL: "FULL(?:\\s+OUTER)?\\s+JOIN",
+    INNER: "(?:INNER\\s+)?JOIN",
+  };
+  const joinPattern = joinPatterns[requirement.joinType] ?? joinPatterns.INNER;
   const leftPattern = escapeRegExp(requirement.left.toUpperCase());
   const rightPattern = escapeRegExp(requirement.right.toUpperCase());
   const forwardCondition = `${leftPattern}\\s*=\\s*${rightPattern}`;
@@ -91,6 +97,94 @@ function hasLike(query, column, pattern) {
   const columnPattern = escapeRegExp(column.toUpperCase());
   const valuePattern = quotedValuePattern(pattern);
   return new RegExp(`\\b${columnPattern}\\s+LIKE\\s+${valuePattern}`, "i").test(query);
+}
+
+function hasInList(query, column, values) {
+  const columnPattern = escapeRegExp(column.toUpperCase());
+  const match = query.match(new RegExp(`\\b${columnPattern}\\s+IN\\s*\\(([^)]+)\\)`, "i"));
+  if (!match) return false;
+  const list = match[1].toUpperCase();
+  return values.every((value) => new RegExp(quotedValuePattern(value), "i").test(list));
+}
+
+function hasBetween(query, column, start, end) {
+  const columnPattern = escapeRegExp(column.toUpperCase());
+  const startPattern = escapeRegExp(String(start).toUpperCase());
+  const endPattern = escapeRegExp(String(end).toUpperCase());
+  return new RegExp(`\\b${columnPattern}\\s+BETWEEN\\s+${startPattern}\\s+AND\\s+${endPattern}\\b`, "i").test(query);
+}
+
+function hasNullCheck(query, column, negated) {
+  const columnPattern = escapeRegExp(column.toUpperCase());
+  const nullPattern = negated ? "IS\\s+NOT\\s+NULL" : "IS\\s+NULL";
+  return new RegExp(`\\b${columnPattern}\\s+${nullPattern}\\b`, "i").test(query);
+}
+
+function hasNotEquals(query, column, value) {
+  const columnPattern = escapeRegExp(column.toUpperCase());
+  const valuePattern = quotedValuePattern(value);
+  return new RegExp(`\\b${columnPattern}\\s*(?:<>|!=)\\s*${valuePattern}`, "i").test(query);
+}
+
+function hasHaving(query) {
+  return /\bHAVING\b/i.test(query);
+}
+
+function hasStatement(query, requirement) {
+  const statement = requirement.value.toUpperCase();
+  const tablePattern = escapeRegExp(requirement.table.toUpperCase());
+
+  if (statement === "INSERT") {
+    return new RegExp(`\\bINSERT\\s+INTO\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  if (statement === "UPDATE") {
+    return new RegExp(`\\bUPDATE\\s+${tablePattern}\\b`, "i").test(query) && /\bSET\b/i.test(query);
+  }
+
+  if (statement === "DELETE") {
+    return new RegExp(`\\bDELETE\\s+FROM\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  if (statement === "CREATE") {
+    return new RegExp(`\\bCREATE\\s+TABLE\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  if (statement === "CREATE VIEW") {
+    return new RegExp(`\\bCREATE\\s+VIEW\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  if (statement === "CREATE INDEX") {
+    return new RegExp(`\\bCREATE\\s+(?:UNIQUE\\s+)?INDEX\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  if (statement === "ALTER") {
+    return new RegExp(`\\bALTER\\s+TABLE\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  if (statement === "DROP") {
+    return new RegExp(`\\bDROP\\s+TABLE\\s+${tablePattern}\\b`, "i").test(query);
+  }
+
+  return false;
+}
+
+function hasColumnsAnywhere(query, columns) {
+  return columns.every((column) => new RegExp(`\\b${escapeRegExp(column.toUpperCase())}\\b`, "i").test(query));
+}
+
+function hasKeyword(query, value) {
+  const pattern = escapeRegExp(value.toUpperCase()).replace(/\\?\s+/g, "\\s+");
+  return new RegExp(`\\b${pattern}\\b`, "i").test(query);
+}
+
+function hasSubquery(query) {
+  return /\(\s*SELECT\b/i.test(query);
+}
+
+function hasInSubquery(query, column) {
+  const columnPattern = escapeRegExp(column.toUpperCase());
+  return new RegExp(`\\b${columnPattern}\\s+(?:NOT\\s+)?IN\\s*\\(\\s*SELECT\\b`, "i").test(query);
 }
 
 export function evaluateSqlQuery(query, question) {
@@ -162,6 +256,50 @@ export function evaluateSqlQuery(query, question) {
 
     if (requirement.type === "like" && !hasLike(normalizedQuery, requirement.column, requirement.pattern)) {
       addFailure(`Filter ${requirement.column} with LIKE '${requirement.pattern}'`, "The percent sign is needed to match any leading characters before the domain.");
+    }
+
+    if (requirement.type === "in" && !hasInList(normalizedQuery, requirement.column, requirement.values)) {
+      addFailure(`Filter ${requirement.column} with IN (${requirement.values.join(", ")})`, "IN keeps rows whose value matches any item in the listed set.");
+    }
+
+    if (requirement.type === "between" && !hasBetween(normalizedQuery, requirement.column, requirement.start, requirement.end)) {
+      addFailure(`Filter ${requirement.column} with BETWEEN ${requirement.start} AND ${requirement.end}`, "BETWEEN includes both the lower and upper bounds.");
+    }
+
+    if (requirement.type === "is-null" && !hasNullCheck(normalizedQuery, requirement.column, false)) {
+      addFailure(`Keep rows where ${requirement.column} IS NULL`, "NULL comparisons need IS NULL rather than = NULL.");
+    }
+
+    if (requirement.type === "is-not-null" && !hasNullCheck(normalizedQuery, requirement.column, true)) {
+      addFailure(`Keep rows where ${requirement.column} IS NOT NULL`, "IS NOT NULL keeps rows that have a stored value.");
+    }
+
+    if (requirement.type === "not-equals" && !hasNotEquals(normalizedQuery, requirement.column, requirement.value)) {
+      addFailure(`Exclude ${requirement.column} values equal to '${requirement.value}'`, "Use <> or != when the prompt asks for every value except one.");
+    }
+
+    if (requirement.type === "having" && !hasHaving(normalizedQuery)) {
+      addFailure("Filter grouped rows with HAVING", "HAVING applies a condition after GROUP BY, unlike WHERE which filters rows first.");
+    }
+
+    if (requirement.type === "statement" && !hasStatement(normalizedQuery, requirement)) {
+      addFailure(`Use ${requirement.value} with ${requirement.table}`, "The statement type and target table both need to match the requested change.");
+    }
+
+    if (requirement.type === "includes-columns" && !hasColumnsAnywhere(normalizedQuery, requirement.columns)) {
+      addFailure(`Include ${requirement.columns.join(", ")}`, "The statement needs to name the requested columns.");
+    }
+
+    if (requirement.type === "keyword" && !hasKeyword(normalizedQuery, requirement.value)) {
+      addFailure(`Use ${requirement.value}`, `This practice item checks for ${requirement.value} in the query.`);
+    }
+
+    if (requirement.type === "subquery" && !hasSubquery(normalizedQuery)) {
+      addFailure("Use a subquery", "A nested SELECT is needed to compute or look up the value used by the outer query.");
+    }
+
+    if (requirement.type === "in-subquery" && !hasInSubquery(normalizedQuery, requirement.column)) {
+      addFailure(`Filter ${requirement.column} with IN (SELECT ...)`, "IN with a subquery keeps rows whose value appears in the nested result.");
     }
   }
 

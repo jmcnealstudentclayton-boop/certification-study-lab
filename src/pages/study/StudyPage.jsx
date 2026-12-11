@@ -102,25 +102,46 @@ function ResultPreview({ question, result }) {
   );
 }
 
-function SessionComplete({ certification, onBack }) {
+function SessionComplete({ certification, onBack, onPracticeAgain }) {
   return (
     <main className="grid min-h-[70vh] place-items-center pb-16 pt-5 sm:pt-8">
       <section className="max-w-xl rounded-[2rem] bg-study-aqua p-7 text-center sm:p-10">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-study-teal text-white"><Icon name="check" size={28} /></span>
         <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.14em] text-study-teal">Session complete</p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">You completed all {certification.questions.length} practice questions.</h1>
-        <p className="mt-4 text-sm leading-6 text-ink/65">Review the explanations any time, then come back for another pass as the question bank grows.</p>
-        <button className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-study-teal" onClick={onBack} type="button">Back to certification <Icon name="arrow" size={17} /></button>
+        <p className="mt-4 text-sm leading-6 text-ink/65">Start another pass whenever you want a fresh run through the same practice set.</p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button className="inline-flex items-center gap-2 rounded-full bg-study-teal px-5 py-3 text-sm font-extrabold text-white transition hover:bg-ink" onClick={onPracticeAgain} type="button">
+            Practice again
+            <Icon name="arrow" size={17} />
+          </button>
+          <button className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-study-teal" onClick={onBack} type="button">
+            Back to certification
+          </button>
+        </div>
       </section>
     </main>
   );
 }
 
-export default function StudyPage({ certification, completedQuestionIds, onBack, onCompleteQuestion }) {
-  const [questionIndex, setQuestionIndex] = useState(() => certification.questions.findIndex((item) => !completedQuestionIds.includes(item.id)) || 0);
+function firstIncompleteQuestionIndex(questions, completedQuestionIds) {
+  const index = questions.findIndex((item) => !completedQuestionIds.includes(item.id));
+  return index === -1 ? 0 : index;
+}
+
+function allQuestionsComplete(questions, completedQuestionIds) {
+  return questions.length > 0 && questions.every((item) => completedQuestionIds.includes(item.id));
+}
+
+export default function StudyPage({ certification, completedQuestionIds, onBack, onCompleteQuestion, onReset }) {
+  const [questionIndex, setQuestionIndex] = useState(() =>
+    firstIncompleteQuestionIndex(certification.questions, completedQuestionIds),
+  );
   const [query, setQuery] = useState("");
   const [result, setResult] = useState(null);
-  const [isComplete, setIsComplete] = useState(false);
+  const [isComplete, setIsComplete] = useState(() =>
+    allQuestionsComplete(certification.questions, completedQuestionIds),
+  );
   const question = certification.questions[questionIndex];
 
   function handleSubmit(event) {
@@ -131,6 +152,14 @@ export default function StudyPage({ certification, completedQuestionIds, onBack,
   function handleTryAgain() {
     setQuery("");
     setResult(null);
+  }
+
+  function handlePracticeAgain() {
+    onReset(certification.id);
+    setQuestionIndex(0);
+    setQuery("");
+    setResult(null);
+    setIsComplete(false);
   }
 
   function handleAdvance() {
@@ -149,7 +178,7 @@ export default function StudyPage({ certification, completedQuestionIds, onBack,
     <div className="min-h-screen bg-white text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <PageHeader certification={certification} onBack={onBack} />
-        {isComplete ? <SessionComplete certification={certification} onBack={onBack} /> : <main className="pb-16 pt-5 sm:pt-8">
+        {isComplete ? <SessionComplete certification={certification} onBack={onBack} onPracticeAgain={handlePracticeAgain} /> : <main className="pb-16 pt-5 sm:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-study-teal">Practice session</p>

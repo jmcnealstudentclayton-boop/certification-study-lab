@@ -1,0 +1,116 @@
+[
+  {
+    "id": "sql-intermediate-practice",
+    "certificationId": "hackerrank-sql-intermediate",
+    "name": "Query practice",
+    "description": "Apply grouped results, subqueries, conditional logic, and related intermediate SQL patterns.",
+    "objectives": [
+      {
+        "id": "sql-intermediate-practice-queries",
+        "description": "Write accurate SQL queries for the requested result."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "sql-intermediate-subqueries",
+    "certificationId": "hackerrank-sql-intermediate",
+    "name": "Subqueries and Nested Queries",
+    "description": "Use nested queries in WHERE, SELECT, and FROM clauses.",
+    "objectives": [
+      {
+        "id": "sql-intermediate-subqueries-where",
+        "description": "Filter rows with a subquery in WHERE."
+      },
+      {
+        "id": "sql-intermediate-subqueries-select-from",
+        "description": "Use subqueries in SELECT or FROM."
+      },
+      {
+        "id": "sql-intermediate-subqueries-exists",
+        "description": "Test related rows with EXISTS or NOT EXISTS."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "sql-intermediate-grouping",
+    "certificationId": "hackerrank-sql-intermediate",
+    "name": "Grouping and Aggregating Data",
+    "description": "Summarize rows with GROUP BY and filter groups with HAVING.",
+    "objectives": [
+      {
+        "id": "sql-intermediate-grouping-group-by",
+        "description": "Group rows and calculate aggregate values."
+      },
+      {
+        "id": "sql-intermediate-grouping-having",
+        "description": "Keep or exclude groups with HAVING."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "sql-intermediate-unions",
+    "certificationId": "hackerrank-sql-intermediate",
+    "name": "Unions",
+    "description": "Combine compatible result sets with UNION and UNION ALL.",
+    "objectives": [
+      {
+        "id": "sql-intermediate-unions-union",
+        "description": "Combine query results with UNION."
+      },
+      {
+        "id": "sql-intermediate-unions-union-all",
+        "description": "Keep duplicate rows with UNION ALL."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "sql-intermediate-joins",
+    "certificationId": "hackerrank-sql-intermediate",
+    "name": "Complex Joins",
+    "description": "Combine more than two related tables, self-joins, and joins with aggregation or subqueries.",
+    "objectives": [
+      {
+        "id": "sql-intermediate-joins-multi",
+        "description": "Join more than two tables with explicit conditions."
+      },
+      {
+        "id": "sql-intermediate-joins-self",
+        "description": "Join a table to itself to compare related rows."
+      },
+      {
+        "id": "sql-intermediate-joins-combined",
+        "description": "Combine joins with filters, grouping, or subqueries."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "sql-intermediate-objects",
+    "certificationId": "hackerrank-sql-intermediate",
+    "name": "Views, Indexes, and Transactions",
+    "description": "Create views and indexes, and group related changes with transactions.",
+    "objectives": [
+      {
+        "id": "sql-intermediate-objects-views",
+        "description": "Create a view that presents a reusable query result."
+      },
+      {
+        "id": "sql-intermediate-objects-indexes",
+        "description": "Create an index on a frequently filtered column."
+      },
+      {
+        "id": "sql-intermediate-objects-transactions",
+        "description": "Group related statements with BEGIN and COMMIT or ROLLBACK."
+      },
+      {
+        "id": "sql-intermediate-objects-expressions",
+        "description": "Use CASE and COALESCE in intermediate result expressions."
+      }
+    ],
+    "status": "draft"
+  }
+]

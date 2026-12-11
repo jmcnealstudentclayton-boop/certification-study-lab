@@ -9,6 +9,13 @@ export function saveProgress(progress) {
 }
 
 export function completionFor(progress, certification) {
-  const completed = progress[certification.id] ?? [];
-  return { completed, count: completed.length, percent: Math.round((completed.length / certification.questions.length) * 100) };
+  const completedIds = progress[certification.id] ?? [];
+  const questionList = Array.isArray(certification.questions) ? certification.questions : null;
+  const total = questionList ? questionList.length : Number(certification.questions) || 0;
+  const completed = questionList
+    ? completedIds.filter((id) => questionList.some((question) => question.id === id))
+    : completedIds;
+  const count = questionList ? completed.length : Math.min(completedIds.length, total);
+  const percent = total === 0 ? 0 : Math.min(100, Math.round((count / total) * 100));
+  return { completed, count, percent };
 }

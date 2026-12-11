@@ -1,4 +1,4 @@
-const sqlTerms = ["SELECT", "FROM", "WHERE", "AND", "OR", "DISTINCT", "ORDER BY", "GROUP BY", "LIMIT", "INNER JOIN", "LEFT JOIN", "LIKE", "COUNT", "AVG"];
+const sqlTerms = ["SELECT", "FROM", "WHERE", "AND", "OR", "DISTINCT", "ORDER BY", "GROUP BY", "HAVING", "LIMIT", "INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN", "LIKE", "IN", "BETWEEN", "COUNT", "AVG", "SUM", "MIN", "MAX", "INSERT", "UPDATE", "DELETE", "CREATE TABLE", "UNION", "UNION ALL", "EXISTS", "NOT EXISTS", "CASE", "COALESCE", "CREATE VIEW", "CREATE INDEX"];
 
 function escapeExpression(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -1,0 +1,297 @@
+[
+  {
+    "id": "hackerrank-sql-basic-joins-inner-filter-029",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-inner", "sql-basic-joins-conditions", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return EMPLOYEES.EMPLOYEE_NAME and DEPARTMENTS.DEPARTMENT_NAME for employees who belong to the Finance department. Match the tables on DEPARTMENT_ID.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "EMPLOYEES",
+        "columns": [
+          { "name": "EMPLOYEE_ID", "type": "INTEGER" },
+          { "name": "EMPLOYEE_NAME", "type": "VARCHAR(100)" },
+          { "name": "DEPARTMENT_ID", "type": "INTEGER" }
+        ]
+      },
+      {
+        "name": "DEPARTMENTS",
+        "columns": [
+          { "name": "DEPARTMENT_ID", "type": "INTEGER" },
+          { "name": "DEPARTMENT_NAME", "type": "VARCHAR(40)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT EMPLOYEES.EMPLOYEE_NAME, DEPARTMENTS.DEPARTMENT_NAME\nFROM EMPLOYEES\nINNER JOIN DEPARTMENTS ON EMPLOYEES.DEPARTMENT_ID = DEPARTMENTS.DEPARTMENT_ID\nWHERE DEPARTMENTS.DEPARTMENT_NAME = 'Finance';",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["EMPLOYEES.EMPLOYEE_NAME", "DEPARTMENTS.DEPARTMENT_NAME"] },
+        { "type": "table", "value": "EMPLOYEES" },
+        { "type": "join", "joinType": "INNER", "table": "DEPARTMENTS", "left": "EMPLOYEES.DEPARTMENT_ID", "right": "DEPARTMENTS.DEPARTMENT_ID" },
+        { "type": "equals", "column": "DEPARTMENTS.DEPARTMENT_NAME", "value": "Finance" }
+      ]
+    },
+    "explanation": "INNER JOIN matches employees to departments. The WHERE clause then keeps only rows whose department name is Finance.",
+    "commonMistakes": ["Filtering DEPARTMENT_ID without joining DEPARTMENTS, which does not use the department name.", "Using LEFT JOIN when the prompt asks only for employees who belong to Finance."],
+    "difficulty": "intermediate",
+    "tags": ["inner-join", "where", "join-condition"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-joins-left-filter-030",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-left", "sql-basic-joins-conditions", "sql-basic-queries-where"],
+    "type": "sql-query",
+    "prompt": "Return AUTHORS.AUTHOR_NAME and BOOKS.BOOK_TITLE for authors whose COUNTRY is 'Canada'. Authors without books must still appear. Match BOOKS to AUTHORS using AUTHOR_ID.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "AUTHORS",
+        "columns": [
+          { "name": "AUTHOR_ID", "type": "INTEGER" },
+          { "name": "AUTHOR_NAME", "type": "VARCHAR(100)" },
+          { "name": "COUNTRY", "type": "VARCHAR(40)" }
+        ]
+      },
+      {
+        "name": "BOOKS",
+        "columns": [
+          { "name": "BOOK_ID", "type": "INTEGER" },
+          { "name": "AUTHOR_ID", "type": "INTEGER" },
+          { "name": "BOOK_TITLE", "type": "VARCHAR(120)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT AUTHORS.AUTHOR_NAME, BOOKS.BOOK_TITLE\nFROM AUTHORS\nLEFT JOIN BOOKS ON AUTHORS.AUTHOR_ID = BOOKS.AUTHOR_ID\nWHERE AUTHORS.COUNTRY = 'Canada';",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["AUTHORS.AUTHOR_NAME", "BOOKS.BOOK_TITLE"] },
+        { "type": "table", "value": "AUTHORS" },
+        { "type": "join", "joinType": "LEFT", "table": "BOOKS", "left": "AUTHORS.AUTHOR_ID", "right": "BOOKS.AUTHOR_ID" },
+        { "type": "equals", "column": "AUTHORS.COUNTRY", "value": "Canada" }
+      ]
+    },
+    "explanation": "LEFT JOIN keeps every Canadian author, including those with no matching book. BOOK_TITLE is NULL when no book exists.",
+    "commonMistakes": ["Using INNER JOIN, which drops authors without books.", "Starting FROM BOOKS, which preserves the wrong side of the relationship."],
+    "difficulty": "intermediate",
+    "tags": ["left-join", "where", "null"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-joins-right-031",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-conditions"],
+    "type": "sql-query",
+    "prompt": "Return COURSES.COURSE_NAME and ENROLLMENTS.STUDENT_NAME. Every course must appear, including courses with no enrollment. Match ENROLLMENTS to COURSES using COURSE_ID. Use a RIGHT JOIN with ENROLLMENTS as the left table.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "ENROLLMENTS",
+        "columns": [
+          { "name": "ENROLLMENT_ID", "type": "INTEGER" },
+          { "name": "COURSE_ID", "type": "INTEGER" },
+          { "name": "STUDENT_NAME", "type": "VARCHAR(100)" }
+        ]
+      },
+      {
+        "name": "COURSES",
+        "columns": [
+          { "name": "COURSE_ID", "type": "INTEGER" },
+          { "name": "COURSE_NAME", "type": "VARCHAR(80)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT COURSES.COURSE_NAME, ENROLLMENTS.STUDENT_NAME\nFROM ENROLLMENTS\nRIGHT JOIN COURSES ON ENROLLMENTS.COURSE_ID = COURSES.COURSE_ID;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["COURSES.COURSE_NAME", "ENROLLMENTS.STUDENT_NAME"] },
+        { "type": "table", "value": "ENROLLMENTS" },
+        { "type": "join", "joinType": "RIGHT", "table": "COURSES", "left": "ENROLLMENTS.COURSE_ID", "right": "COURSES.COURSE_ID" }
+      ]
+    },
+    "explanation": "RIGHT JOIN keeps every row from COURSES, the table on the right side of the join. Courses without enrollments still appear, with STUDENT_NAME as NULL.",
+    "commonMistakes": ["Using INNER JOIN, which removes courses that have no students.", "Using LEFT JOIN from ENROLLMENTS, which preserves enrollments rather than every course."],
+    "difficulty": "intermediate",
+    "tags": ["right-join", "join-condition", "null"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-joins-full-032",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-conditions"],
+    "type": "sql-query",
+    "prompt": "Return DRIVERS.DRIVER_NAME and VEHICLES.PLATE_NUMBER for every driver and every vehicle. Keep unmatched rows from both tables. Match the tables using VEHICLE_ID.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "DRIVERS",
+        "columns": [
+          { "name": "DRIVER_ID", "type": "INTEGER" },
+          { "name": "DRIVER_NAME", "type": "VARCHAR(100)" },
+          { "name": "VEHICLE_ID", "type": "INTEGER" }
+        ]
+      },
+      {
+        "name": "VEHICLES",
+        "columns": [
+          { "name": "VEHICLE_ID", "type": "INTEGER" },
+          { "name": "PLATE_NUMBER", "type": "VARCHAR(16)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT DRIVERS.DRIVER_NAME, VEHICLES.PLATE_NUMBER\nFROM DRIVERS\nFULL JOIN VEHICLES ON DRIVERS.VEHICLE_ID = VEHICLES.VEHICLE_ID;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["DRIVERS.DRIVER_NAME", "VEHICLES.PLATE_NUMBER"] },
+        { "type": "table", "value": "DRIVERS" },
+        { "type": "join", "joinType": "FULL", "table": "VEHICLES", "left": "DRIVERS.VEHICLE_ID", "right": "VEHICLES.VEHICLE_ID" }
+      ]
+    },
+    "explanation": "FULL JOIN keeps matched rows plus unmatched drivers and unmatched vehicles. Missing values from the other table appear as NULL.",
+    "commonMistakes": ["Using INNER JOIN, which drops unmatched rows from both tables.", "Using LEFT JOIN, which keeps unmatched drivers but drops unmatched vehicles."],
+    "difficulty": "intermediate",
+    "tags": ["full-join", "join-condition", "null"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-joins-group-count-033",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-inner", "sql-basic-joins-conditions", "sql-basic-functions-aggregates"],
+    "type": "sql-query",
+    "prompt": "Return CLINICS.CLINIC_NAME and the number of matching appointments. Name the count column APPOINTMENT_COUNT. Match APPOINTMENTS to CLINICS using CLINIC_ID.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "APPOINTMENTS",
+        "columns": [
+          { "name": "APPOINTMENT_ID", "type": "INTEGER" },
+          { "name": "CLINIC_ID", "type": "INTEGER" },
+          { "name": "PATIENT_NAME", "type": "VARCHAR(100)" }
+        ]
+      },
+      {
+        "name": "CLINICS",
+        "columns": [
+          { "name": "CLINIC_ID", "type": "INTEGER" },
+          { "name": "CLINIC_NAME", "type": "VARCHAR(80)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT CLINICS.CLINIC_NAME, COUNT(*) AS APPOINTMENT_COUNT\nFROM APPOINTMENTS\nINNER JOIN CLINICS ON APPOINTMENTS.CLINIC_ID = CLINICS.CLINIC_ID\nGROUP BY CLINICS.CLINIC_NAME;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["CLINICS.CLINIC_NAME"] },
+        { "type": "table", "value": "APPOINTMENTS" },
+        { "type": "join", "joinType": "INNER", "table": "CLINICS", "left": "APPOINTMENTS.CLINIC_ID", "right": "CLINICS.CLINIC_ID" },
+        { "type": "aggregate", "function": "COUNT", "column": "*", "alias": "APPOINTMENT_COUNT" },
+        { "type": "group-by", "columns": ["CLINICS.CLINIC_NAME"] }
+      ]
+    },
+    "explanation": "INNER JOIN attaches each appointment to its clinic. GROUP BY CLINICS.CLINIC_NAME then counts the matching appointment rows for each clinic.",
+    "commonMistakes": ["Counting appointments without joining clinic names.", "Grouping by CLINIC_ID only when the prompt asks for CLINIC_NAME in the result."],
+    "difficulty": "intermediate",
+    "tags": ["inner-join", "count", "group-by"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-joins-order-034",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-inner", "sql-basic-joins-conditions", "sql-basic-sorting-order-by"],
+    "type": "sql-query",
+    "prompt": "Return ARTISTS.ARTIST_NAME and ALBUMS.ALBUM_TITLE for matching rows, sorted by ARTISTS.ARTIST_NAME from A to Z. Match ALBUMS to ARTISTS using ARTIST_ID.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "ALBUMS",
+        "columns": [
+          { "name": "ALBUM_ID", "type": "INTEGER" },
+          { "name": "ARTIST_ID", "type": "INTEGER" },
+          { "name": "ALBUM_TITLE", "type": "VARCHAR(120)" }
+        ]
+      },
+      {
+        "name": "ARTISTS",
+        "columns": [
+          { "name": "ARTIST_ID", "type": "INTEGER" },
+          { "name": "ARTIST_NAME", "type": "VARCHAR(100)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT ARTISTS.ARTIST_NAME, ALBUMS.ALBUM_TITLE\nFROM ALBUMS\nINNER JOIN ARTISTS ON ALBUMS.ARTIST_ID = ARTISTS.ARTIST_ID\nORDER BY ARTISTS.ARTIST_NAME ASC;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["ARTISTS.ARTIST_NAME", "ALBUMS.ALBUM_TITLE"] },
+        { "type": "table", "value": "ALBUMS" },
+        { "type": "join", "joinType": "INNER", "table": "ARTISTS", "left": "ALBUMS.ARTIST_ID", "right": "ARTISTS.ARTIST_ID" },
+        { "type": "order-by", "column": "ARTISTS.ARTIST_NAME", "direction": "ASC" }
+      ]
+    },
+    "explanation": "INNER JOIN pairs each album with its artist. ORDER BY ARTISTS.ARTIST_NAME ASC then sorts the combined result alphabetically.",
+    "commonMistakes": ["Sorting by ALBUM_TITLE when the prompt asks for artist-name order.", "Joining on ALBUM_ID instead of ARTIST_ID."],
+    "difficulty": "intermediate",
+    "tags": ["inner-join", "order-by", "asc"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  },
+  {
+    "id": "hackerrank-sql-basic-joins-sum-035",
+    "certificationId": "hackerrank-sql-basic",
+    "domainId": "sql-basic-joins",
+    "objectiveIds": ["sql-basic-joins-inner", "sql-basic-joins-conditions", "sql-basic-functions-aggregates"],
+    "type": "sql-query",
+    "prompt": "Return REGIONS.REGION_NAME and the total ORDERS.ORDER_TOTAL for matching rows. Name the total column REGION_SALES. Match ORDERS to REGIONS using REGION_ID.",
+    "dialect": "standard-sql",
+    "schema": [
+      {
+        "name": "ORDERS",
+        "columns": [
+          { "name": "ORDER_ID", "type": "INTEGER" },
+          { "name": "REGION_ID", "type": "INTEGER" },
+          { "name": "ORDER_TOTAL", "type": "DECIMAL(10,2)" }
+        ]
+      },
+      {
+        "name": "REGIONS",
+        "columns": [
+          { "name": "REGION_ID", "type": "INTEGER" },
+          { "name": "REGION_NAME", "type": "VARCHAR(40)" }
+        ]
+      }
+    ],
+    "solutionQuery": "SELECT REGIONS.REGION_NAME, SUM(ORDERS.ORDER_TOTAL) AS REGION_SALES\nFROM ORDERS\nINNER JOIN REGIONS ON ORDERS.REGION_ID = REGIONS.REGION_ID\nGROUP BY REGIONS.REGION_NAME;",
+    "validation": {
+      "mode": "requirements",
+      "requirements": [
+        { "type": "select-columns", "columns": ["REGIONS.REGION_NAME"] },
+        { "type": "table", "value": "ORDERS" },
+        { "type": "join", "joinType": "INNER", "table": "REGIONS", "left": "ORDERS.REGION_ID", "right": "REGIONS.REGION_ID" },
+        { "type": "aggregate", "function": "SUM", "column": "ORDERS.ORDER_TOTAL", "alias": "REGION_SALES" },
+        { "type": "group-by", "columns": ["REGIONS.REGION_NAME"] }
+      ]
+    },
+    "explanation": "INNER JOIN attaches region names to orders. SUM(ORDERS.ORDER_TOTAL) then adds the order totals inside each REGION_NAME group.",
+    "commonMistakes": ["Summing ORDER_TOTAL without grouping by region.", "Joining on ORDER_ID instead of REGION_ID."],
+    "difficulty": "intermediate",
+    "tags": ["inner-join", "sum", "group-by"],
+    "references": [{ "label": "HackerRank SQL (Basic) skills directory", "url": "https://www.hackerrank.com/skills-directory/sql_basic" }],
+    "status": "draft"
+  }
+]

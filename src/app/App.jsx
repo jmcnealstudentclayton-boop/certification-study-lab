@@ -55,14 +55,21 @@ export default function App() {
     window.location.hash = `study/${certificationId}`;
   }
 
+  function restartStudy(certificationId) {
+    const next = { ...progress, [certificationId]: [] };
+    saveProgress(next);
+    setProgress(next);
+    window.location.hash = `study/${certificationId}`;
+  }
+
   const certification = certifications[route.id];
 
   if (route.page === "certification" && certification) {
-    return <CertificationPage certification={certification} onBack={openHome} onStartStudy={openStudy} />;
+    return <CertificationPage certification={certification} onBack={openHome} onStartStudy={openStudy} onRestartStudy={restartStudy} progress={progress} />;
   }
 
   if (route.page === "study" && certification) {
-    return <StudyPage certification={certification} completedQuestionIds={progress[certification.id] ?? []} onBack={() => openCertification(certification.id)} onCompleteQuestion={completeQuestion} />;
+    return <StudyPage certification={certification} completedQuestionIds={progress[certification.id] ?? []} onBack={() => openCertification(certification.id)} onCompleteQuestion={completeQuestion} onReset={resetCertification} />;
   }
   if (route.page === "certifications") return <CertificationsPage certifications={Object.values(certifications)} onBack={openHome} onOpenCertification={openCertification} onReset={resetCertification} progress={progress} />;
 
